@@ -11,7 +11,7 @@ public class Main {
 
         s1.setsId(3);
         s1.setsName("Aditya");
-        s1.setTechStack("LLM");
+        s1.setTechStack("Python");
 
         // Hibernate Saving s1 to db
 
@@ -25,13 +25,16 @@ public class Main {
 
         Transaction transaction = session.beginTransaction();
 
-        session.persist(s1);        //    used to post data
-
-        // To get data from postgres
+//        session.persist(s1);       used to post data
+//
+//         To get data from postgres
 //        Student s = session.find(Student.class,1);
 //        System.out.println(s);
 
+        session.merge(s1);      // To update
         transaction.commit();
+
+
 
         session.close();
         factory.close();
